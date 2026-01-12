@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Данил & Екатерина</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START POPUP -->
+<div class="start-popup" id="startPopup">
+  <div class="start-box animate">
+    <h2>Данил & Екатерина</h2>
+    <p>Приглашаем вас на нашу свадьбу</p>
+    <button onclick="enterSite()">Открыть приглашение</button>
+  </div>
+</div>
+
+<div class="wrapper">
+
+<section class="hero animate-on-scroll">
+  <div class="bg-text">D&E</div>
+  <p class="mini">Wedding day</p>
+  <h1>Данил & Екатерина</h1>
+  <p class="date">29 мая 2026</p>
+</section>
+
+<section class="invite animate-on-scroll">
+  <p>Дорогие друзья!</p>
+  <p>Мы будем счастливы разделить с вами самый важный день в нашей жизни.</p>
+</section>
+
+<section class="timer animate-on-scroll">
+  <h2>До свадьбы осталось</h2>
+  <div id="countdown"></div>
+</section>
+
+<section class="place animate-on-scroll">
+  <h2>Место проведения</h2>
+  <p><b>ЗАГС Центрального округа </b></p>
+  <p>«»</p>
+  <p>г. Новосибирск, ул.​Красный проспект, 66</p>
+  <a target="_blank" href="https://yandex.ru/maps/">Открыть карту</a>
+</section>
+
+<section class="program animate-on-scroll">
+  <h2>Программа дня</h2>
+  <div class="row">
+    <span>15:00</span>
+    <p>Сбор гостей</p>
+  </div>
+  <div class="row">
+    <span>16:00</span>
+    <p>Церемония</p>
+  </div>
+  <div class="row">
+    <span>18:00</span>
+    <p>Банкет</p>
+  </div>
+</section>
+
+<section class="dress animate-on-scroll">
+  <h2>Dress code</h2>
+  <p>Будем рады, если в своих нарядах вы поддержите цветовую гамму свадьбы</p>
+  <div class="colors">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<section class="gallery animate-on-scroll">
+  <img src="img/4.jpg" onclick="openPopup(this)">
+  <img src="img/2.jpg" onclick="openPopup(this)">
+  <img src="img/3.jpg" onclick="openPopup(this)">
+</section>
+<section class="form animate-on-scroll">
+
+  <section class="prosba animate-on-scroll">
+  <h2>ПРОСЬБА</h2>
+
+  <div class="row">
+    <span class="text-main">
+      Чтобы все прошло идеально, пожалуйста, заполните до 01.05.2026 анкету снизу.
+    </span>
+
+    <span class="text-thanks">
+      Спасибо!
+    </span>
+  </div>
+</section>
+
+
+  <h2>Анкета гостя</h2>
+
+  <form id="rsvp">
+
+    <!-- Присутствие (один вариант) -->
+    <p>Вы планируете прийти?</p>
+
+    <label class="check">
+      <input type="radio" name="come" value="Приду" required>
+      Планирую присутствовать
+    </label>
+
+    <label class="check">
+      <input type="radio" name="come" value="Не приду">
+      К сожалению, не смогу
+    </label>
+
+    <!-- Напитки (можно несколько) -->
+    <p>Что будете пить?</p>
+
+    <label class="check">
+      <input type="checkbox" name="drink" value="Шампанское">
+      Шампанское
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="drink" value="Вино">
+      Вино
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="drink" value="Водка">
+      Водка
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="drink" value="Самогонка">
+      Самогонка
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="drink" value="Безалкогольные">
+      Безалкогольные напитки
+    </label>
+      <p>Напишите, пожалуйста, какой трек вы бы хотели услышать на нашей свадьбе</p>
+
+    <textarea id="song" placeholder="Мот-Свадебная"></textarea>
+
+    <button type="submit">Отправить</button>
+
+  </form>
+</section>
+<!-- Popup после отправки -->
+<div class="thanks-popup" id="thanksPopup">
+  <div class="thanks-box">
+    <h2>Спасибо! 💖</h2>
+    <p>Ваша анкета успешно отправлена</p>
+    <button id="closeThanks">Закрыть</button>
+  </div>
+</div>
+<footer class="animate-on-scroll">
+  <p>Будем рады видеть вас ❤️</p>
+</footer>
+
+</div>
+
+<!-- POPUP ГАЛЕРЕЯ -->
+<div class="popup" id="popup">
+  <span class="close" onclick="closePopup()">×</span>
+  <img id="popup-img">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
